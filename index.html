@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factory Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="game-shell">
+    <header class="game-header">
+      <div class="container header-inner">
+        <div>
+          <p class="eyebrow">Simulator</p>
+          <h1>Factory Simulator</h1>
+          <p>code is code and code is code</p>
+        </div>
+        <div class="time-display">
+          <span>Day</span>
+          <strong id="gameDay">1</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-main container">
+      <section class="status-panel">
+        <div class="status-card">
+          <span>Credits</span>
+          <strong id="credits">0</strong>
+        </div>
+        <div class="status-card">
+          <span>Ore</span>
+          <strong id="ore">0</strong>
+        </div>
+        <div class="status-card">
+          <span>Robots</span>
+          <strong id="robots">0</strong>
+        </div>
+        <div class="status-card">
+          <span>Production</span>
+          <strong id="production">0/s</strong>
+        </div>
+        <div class="status-card">
+          <span>Mine x</span>
+          <strong id="mineMultiplier">1.0</strong>
+        </div>
+        <div class="status-card">
+          <span>Sell x</span>
+          <strong id="sellMultiplier">1.0</strong>
+        </div>
+        <div class="status-card">
+          <span>Auto x</span>
+          <strong id="autoMultiplier">1.0</strong>
+        </div>
+      </section>
+
+      <section class="game-grid">
+        <div class="panel primary-panel">
+          <h2>Commands</h2>
+          <button class="action-button" id="mineOreBtn">Mine Ore (+1)</button>
+          <button class="action-button" id="buildRobotBtn">Build Robot (-50 credits)</button>
+          <button class="action-button" id="upgradeDrillBtn">Upgrade Drill (-100 credits)</button>
+          <button class="action-button" id="sellOreBtn">Sell Ore (+10 credits)</button>
+          <button class="action-button" id="buyMineMultBtn">Buy Mine x1.1 (-80 credits)</button>
+          <button class="action-button" id="buySellMultBtn">Buy Sell x1.1 (-120 credits)</button>
+          <button class="action-button" id="buyAutoMultBtn">Buy Auto x1.1 (-150 credits)</button>
+        </div>
+
+        <aside class="panel info-panel">
+          <h2>Factory log</h2>
+          <div class="log-box" id="logBox">
+            <div class="log-item">code is code and code is code</div>
+          </div>
+          <div class="progress-group">
+            <label>Drill level <strong id="drillLevel">1</strong></label>
+            <div class="progress-bar">
+              <div id="drillProgress" class="progress-fill" style="width: 20%"></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="footer-panel container">
+      <div class="footer-buttons">
+        <a href="eightball.html" class="action-button nav-button">Try the Magic 8-Ball Simulator</a>
+        <a href="cookie-simulator.html" class="action-button nav-button">Try the Cookie Simulator</a>
+        <a href="rng-emoji.html" class="action-button nav-button">Try the RNG Emoji Game</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

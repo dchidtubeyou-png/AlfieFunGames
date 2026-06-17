@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="game-shell">
+    <header class="game-header">
+      <div class="container header-inner">
+        <div>
+          <p class="eyebrow">Bonus</p>
+          <h1>Cookie Simulator</h1>
+          <p>Click to bake cookies and watch them stack up.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-main container eightball-panel">
+      <div class="panel">
+        <div class="status-card">
+          <span>Cookies Clicked</span>
+          <strong id="cookieCount">0</strong>
+        </div>
+        <button id="bakeBtn" class="action-button cookie-button" aria-label="Click the cookie">🍪</button>
+      </div>
+
+      <div class="panel answer-display" id="cookieMessage">
+        <span>Tap the cookie emoji to count clicks.</span>
+      </div>
+
+      <div class="panel footer-panel">
+        <a href="index.html" class="action-button nav-button">Back to Factory Simulator</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const cookieCountDisplay = document.getElementById('cookieCount');
+    const cookieMessage = document.getElementById('cookieMessage');
+    const bakeBtn = document.getElementById('bakeBtn');
+
+    let cookieCount = 0;
+
+    function bakeCookie() {
+      cookieCount += 1;
+      cookieCountDisplay.textContent = cookieCount;
+      cookieMessage.textContent = cookieCount === 1
+        ? 'A fresh cookie is ready!'
+        : `You baked ${cookieCount} cookies!`;
+      cookieMessage.style.color = 'var(--accent)';
+    }
+
+    bakeBtn.addEventListener('click', bakeCookie);
+  </script>
+</body>
+</html>

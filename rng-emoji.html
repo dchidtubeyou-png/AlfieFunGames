@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RNG Emoji Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="game-shell">
+    <header class="game-header">
+      <div class="container header-inner">
+        <div>
+          <p class="eyebrow">Bonus</p>
+          <h1>RNG Emoji Game</h1>
+          <p>Click the button to generate a random emoji.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-main container eightball-panel">
+      <div class="panel">
+        <button id="generateBtn" class="action-button cookie-button">🎲</button>
+      </div>
+
+      <div class="panel answer-display" id="emojiDisplay">
+        <span>Press the dice button to reveal a random emoji.</span>
+      </div>
+
+      <div class="panel footer-panel">
+        <a href="index.html" class="action-button nav-button">Back to Factory Simulator</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const emojiDisplay = document.getElementById('emojiDisplay');
+    const generateBtn = document.getElementById('generateBtn');
+
+    const emojis = ['😄', '🚀', '🍕', '🎉', '🌈', '🐱', '🤖', '🍪', '🪐', '💡', '🎮', '🌟', '🔥', '🍀', '🧠'];
+
+    function generateEmoji() {
+      const randomIndex = Math.floor(Math.random() * emojis.length);
+      emojiDisplay.textContent = emojis[randomIndex];
+      emojiDisplay.style.color = 'var(--accent)';
+    }
+
+    generateBtn.addEventListener('click', generateEmoji);
+  </script>
+</body>
+</html>

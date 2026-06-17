@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic 8-Ball Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="game-shell">
+    <header class="game-header">
+      <div class="container header-inner">
+        <div>
+          <p class="eyebrow">Bonus</p>
+          <h1>Magic 8-Ball Simulator</h1>
+          <p>Ask a question and let the magic 8-ball answer.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-main container eightball-panel">
+      <div class="panel">
+        <label for="questionInput">Your question</label>
+        <input id="questionInput" class="question-input" type="text" placeholder="Ask anything..." />
+        <button id="askBtn" class="action-button">Ask the 8-Ball</button>
+      </div>
+
+      <div class="panel answer-display" id="answerDisplay">
+        <span>Type a question, then press the button to reveal the answer.</span>
+      </div>
+
+      <div class="panel footer-panel">
+        <a href="index.html" class="action-button nav-button">Back to Factory Simulator</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const answers = [
+      'It is certain.',
+      'Without a doubt.',
+      'You may rely on it.',
+      'Yes — definitely.',
+      'Most likely.',
+      'Outlook good.',
+      'Signs point to yes.',
+      'Ask again later.',
+      'Better not tell you now.',
+      'Cannot predict now.',
+      'Concentrate and ask again.',
+      'Don’t count on it.',
+      'My reply is no.',
+      'My sources say no.',
+      'Outlook not so good.',
+      'Very doubtful.'
+    ];
+
+    const questionInput = document.getElementById('questionInput');
+    const askBtn = document.getElementById('askBtn');
+    const answerDisplay = document.getElementById('answerDisplay');
+
+    function showAnswer() {
+      const question = questionInput.value.trim();
+      if (!question) {
+        answerDisplay.textContent = 'Please type a question before asking.';
+        answerDisplay.style.color = '#ffb86c';
+        return;
+      }
+      const index = Math.floor(Math.random() * answers.length);
+      answerDisplay.textContent = answers[index];
+      answerDisplay.style.color = 'var(--accent)';
+    }
+
+    askBtn.addEventListener('click', showAnswer);
+    questionInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        showAnswer();
+      }
+    });
+  </script>
+</body>
+</html>
